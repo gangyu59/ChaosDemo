@@ -1,3 +1,20 @@
+// 当前运行中的定时器（模块级，供 stopGameOfLife 清理）
+var golTimer = null;
+var golCanvas = null;
+
+// 停止并清理：切换到其他演示时由 main.js 调用
+function stopGameOfLife() {
+    if (golTimer !== null) {
+        clearInterval(golTimer);
+        golTimer = null;
+    }
+    if (golCanvas) {
+        golCanvas.onpointerdown = null;
+        golCanvas.style.cursor = '';
+        golCanvas = null;
+    }
+}
+
 // Game of Life 主函数
 function startGameOfLife(canvas, ctx, clearCanvasAndStop) {
     var width = canvas.width;
@@ -58,10 +75,24 @@ function startGameOfLife(canvas, ctx, clearCanvasAndStop) {
         return sum;
     }
 
-    clearInterval(intervalId);
+    stopGameOfLife();
     drawGrid();  // Initial draw of the grid
     intervalId = setInterval(updateGrid, 100);  // Update the grid every 100 milliseconds
+    golTimer = intervalId;
+    golCanvas = canvas;
+
+    // 点击/触摸画布：暂停 ⇄ 继续（pointer 事件同时支持鼠标和触屏）
+    canvas.style.cursor = 'pointer';
+    canvas.onpointerdown = function (e) {
+        e.preventDefault();
+        if (golTimer !== null) {
+            clearInterval(golTimer);
+            golTimer = null;
+        } else {
+            golTimer = setInterval(updateGrid, 100);
+        }
+    };
     return intervalId;
 }
 
-export { startGameOfLife };
+export { startGameOfLife, stopGameOfLife };

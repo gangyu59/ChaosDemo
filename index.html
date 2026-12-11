@@ -6,6 +6,7 @@
     <title>Visualizations</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="./static/css/style.css">
+    <link rel="stylesheet" href="static/css/desktop.css" media="(min-width: 900px)">
     <link rel="manifest" href="./manifest.json">
 </head>
 <body>
@@ -33,8 +34,13 @@
 	    <button class="btn-map" id="showLogistic">📈 Logistic Map</button>
 	    <button class="btn-map" id="showIkeda">💫 Ikeda Map</button>
 
-        <div class="section-label">Bio Patterns</div>
+        <div class="section-label">涌现 Emergence</div>
 	    <button class="btn-bio" id="showGameOfLife">🧬 Game of Life</button>
+	    <button class="btn-bio" id="showLangtonAnt">🐜 Langton's Ant</button>
+	    <button class="btn-bio" id="showTurmite">🌀 Turmite</button>
+	    <button class="btn-bio" id="showWireworld">⚡ Wireworld</button>
+	    <button class="btn-bio" id="showBoids">🐦 Boids</button>
+	    <button class="btn-bio" id="showGrayScott">🪸 Gray-Scott</button>
 	    <button class="btn-bio" id="showTuring">🧪 Turing Patterns</button>
     </div>
 		
@@ -52,8 +58,15 @@
     <script type="module" src="./static/js/cantor.js"></script>
     <script type="module" src="./static/js/barnsleyFern.js"></script>
     <script type="module" src="./static/js/turing.js"></script>
+    <script type="module" src="./static/js/langtonAnt.js"></script>
+    <script type="module" src="./static/js/turmite.js"></script>
+    <script type="module" src="./static/js/wireworld.js"></script>
+    <script type="module" src="./static/js/boids.js"></script>
+    <script type="module" src="./static/js/grayScott.js"></script>
 
   <!--     引入主控制脚本，使用模块 -->
     <script type="module" src="./static/js/main.js"></script>
+    <script type="module" src="./static/js/demoInfo.js"></script>
+<!-- MyDemos-home --><a href="../index.html" title="Home" aria-label="Home" style="position:fixed;top:12px;left:12px;z-index:2147483647;width:44px;height:44px;border-radius:50%;background:rgba(20,28,56,.85);box-shadow:0 2px 10px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;text-decoration:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a><!-- /MyDemos-home -->
 </body>
 </html>

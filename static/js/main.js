@@ -1,4 +1,10 @@
-import { startGameOfLife } from './gameOfLife.js';
+import { startGameOfLife, stopGameOfLife } from './gameOfLife.js';
+import { closeDemo } from './demoKit.js';
+import { startLangtonAnt } from './langtonAnt.js';
+import { startTurmite } from './turmite.js';
+import { startWireworld } from './wireworld.js';
+import { startBoids } from './boids.js';
+import { startGrayScott } from './grayScott.js';
 import { drawMandelbrot } from './mandelbrot.js';
 import { drawJulia } from './julia.js';
 import { drawSierpinski } from './sierpinski.js';
@@ -21,6 +27,8 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentTouchHandler = null;  // track Koch interaction handler for cleanup
 
     function clearCanvasAndStop(removeKochListener = true) {
+        stopGameOfLife();
+        closeDemo();
         stopDoublePendulum(); // 调用来自 doublePendulum.js 的停止函数
         if (intervalId !== null) {
             clearInterval(intervalId);
@@ -43,6 +51,20 @@ document.addEventListener('DOMContentLoaded', function() {
         clearCanvasAndStop();
         intervalId = startGameOfLife(canvas, ctx, clearCanvasAndStop);
     });
+
+    const panelDemos = {
+        showLangtonAnt: startLangtonAnt,
+        showTurmite: startTurmite,
+        showWireworld: startWireworld,
+        showBoids: startBoids,
+        showGrayScott: startGrayScott
+    };
+    for (const [id, start] of Object.entries(panelDemos)) {
+        document.getElementById(id).addEventListener('click', function() {
+            clearCanvasAndStop();
+            start(canvas, ctx);
+        });
+    }
 
     document.getElementById('showJulia').addEventListener('click', function() {
         clearCanvasAndStop();
